@@ -1,0 +1,55 @@
+### model
+model_name_or_path: meta-llama/Meta-Llama-3-8B-Instruct
+trust_remote_code: true
+
+### method
+stage: colar
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+
+### dataset
+dataset: colar_demo
+dataset_dir: data
+template: llama3
+cutoff_len: 2048
+max_samples: 1000
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+
+### output
+output_dir: saves/llama3-8b/lora/colar
+logging_steps: 10
+save_steps: 500
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: none  # choices: [none, wandb, tensorboard, swanlab, mlflow]
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+
+### colar-specific
+use_colar: true
+colar_lp_intermediate_size: 2048
+colar_max_compression_factor: 5
+colar_embed_modeling_weight: 1.0
+colar_ce_weight: 1.0
+colar_entropy_weight: 0.0
+colar_mse_loss: true
+colar_thinking_separator: "###"
+colar_speed_template: "Speed: {speed}\n"
+
+
